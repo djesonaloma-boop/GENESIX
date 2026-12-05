@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function connecte() { return request.auth != null; }
+    function membre(id) { return connecte() && request.auth.uid in id.split('_'); }
+
+    match /users/{uid} {
+      allow read, write: if connecte() && request.auth.uid == uid;
+    }
+
+    // Recherche par e-mail exact uniquement : pas de liste des membres
+    match /annuaire/{email} {
+      allow get: if connecte();
+      allow create, update: if connecte()
+        && email == request.auth.token.email.lower()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'nom'])
+        && request.resource.data.nom is string
+        && request.resource.data.nom.size() <= 60;
+    }
+
+    match /discussions/{id} {
+      allow get: if membre(id);
+      allow list: if connecte() && request.auth.uid in resource.data.membres;
+      allow create: if membre(id)
+        && request.resource.data.membres.size() == 2
+        && request.resource.data.membres.join('_') == id;
+      allow update: if membre(id)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['dernier', 'majLe']);
+
+      match /messages/{msg} {
+        allow read: if membre(id);
+        allow create: if membre(id)
+          && request.resource.data.de == request.auth.uid
+          && request.resource.data.texte is string
+          && request.resource.data.texte.size() > 0
+          && request.resource.data.texte.size() <= 2000
+          && request.resource.data.creeLe == request.time;
+      }
+    }
+
+    match /stories/{id} {
+      allow read: if connecte() && request.auth.uid in resource.data.audience;
+      allow create: if connecte()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.audience is list
+        && request.resource.data.audience.size() <= 200
+        && request.resource.data.texte.size() <= 500
+        && request.resource.data.image.size() <= 700000
+        && request.resource.data.creeLe == request.time;
+      allow delete: if connecte() && resource.data.uid == request.auth.uid;
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "genesix",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GENESIX - messagerie web",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve ."
+  }
+}

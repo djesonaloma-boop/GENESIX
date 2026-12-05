@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion - GENESIX</title>
+  <link rel="stylesheet" href="backend/CSS/genesix-style.css">
+</head>
+<body data-page="login">
+  <main class="app">
+    <header class="barre"><h1>Connexion</h1><button type="button" id="theme" class="icone" aria-label="Changer de thème">◐</button></header>
+    <form id="form" class="bloc">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <label for="motdepasse">Mot de passe</label>
+      <input id="motdepasse" type="password" autocomplete="current-password" required>
+      <button type="submit" class="bouton">Se connecter</button>
+      <button type="button" id="oubli" class="discret">Mot de passe oublié ?</button>
+      <p id="info" class="info" role="status"></p>
+      <a href="register.html">Pas encore de compte ? S'inscrire</a>
+    </form>
+  </main>
+  <script type="module" src="js/genesix.logique.js"></script>
+</body>
+</html>

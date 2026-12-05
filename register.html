@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscription - GENESIX</title>
+  <link rel="stylesheet" href="backend/CSS/genesix-style.css">
+</head>
+<body data-page="register">
+  <main class="app">
+    <header class="barre"><h1>Inscription</h1><button type="button" id="theme" class="icone" aria-label="Changer de thème">◐</button></header>
+    <form id="form" class="bloc">
+      <label for="nom">Nom</label>
+      <input id="nom" autocomplete="name" maxlength="40" required>
+      <label for="naissance">Date de naissance</label>
+      <input id="naissance" type="date" required>
+      <label for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <label for="motdepasse">Mot de passe</label>
+      <input id="motdepasse" type="password" autocomplete="new-password" minlength="6" required>
+      <button type="submit" class="bouton">Créer mon compte</button>
+      <p id="info" class="info" role="status"></p>
+      <a href="login.html">Déjà un compte ? Se connecter</a>
+    </form>
+  </main>
+  <script type="module" src="js/genesix.logique.js"></script>
+</body>
+</html>

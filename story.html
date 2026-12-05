@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stories - GENESIX</title>
+  <link rel="stylesheet" href="backend/CSS/genesix-style.css">
+</head>
+<body data-page="story">
+  <main class="app">
+    <header class="barre"><h1>Stories</h1><button type="button" id="theme" class="icone" aria-label="Changer de thème">◐</button></header>
+    <nav class="onglets"><a href="discussions.html">Discussions</a><a href="story.html" class="actif">Stories</a></nav>
+    <div class="defile">
+      <form id="form" class="bloc">
+        <textarea id="texte" maxlength="500" rows="3" placeholder="Quoi de neuf ?" aria-label="Texte de la story"></textarea>
+        <input id="image" type="file" accept="image/*" aria-label="Photo">
+        <button type="submit" class="bouton">Publier</button>
+        <p id="info" class="info" role="status"></p>
+      </form>
+      <div id="liste"></div>
+    </div>
+  </main>
+  <script type="module" src="js/genesix.logique.js"></script>
+</body>
+</html>

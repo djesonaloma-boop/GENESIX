@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discussions - GENESIX</title>
+  <link rel="stylesheet" href="backend/CSS/genesix-style.css">
+</head>
+<body data-page="discussions">
+  <main class="app">
+    <header class="barre"><h1>GENESIX</h1><button type="button" id="theme" class="icone" aria-label="Changer de thème">◐</button><button type="button" id="sortir" class="icone">Quitter</button></header>
+    <nav class="onglets"><a href="discussions.html" class="actif">Discussions</a><a href="story.html">Stories</a></nav>
+    <form id="form" class="saisie">
+      <input id="email" type="email" placeholder="E-mail d'un contact" aria-label="E-mail d'un contact" required>
+      <button type="submit" class="bouton">Discuter</button>
+    </form>
+    <p id="info" class="info" role="status"></p>
+    <div id="liste" class="defile"></div>
+  </main>
+  <script type="module" src="js/genesix.logique.js"></script>
+</body>
+</html>
